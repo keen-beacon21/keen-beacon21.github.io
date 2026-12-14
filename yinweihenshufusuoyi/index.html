@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>因为很舒服所以我没有反抗_舒适生活方式品牌_自然睡眠与居家体验</title>
+<meta name="description" content="因为很舒服所以我没有反抗，一个专注舒适生活方式的品牌。我们分享自然睡眠、居家放松与身心舒展的真实体验，用柔软材质与松弛设计，让每一天都更自在。">
+<meta name="keywords" content="因为很舒服所以我没有反抗,舒适生活方式,自然睡眠,居家放松">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#3d6b62;
+  --brand-deep:#264a44;
+  --brand-soft:#dcebe6;
+  --accent:#c98b5f;
+  --accent-soft:#f3e5d8;
+  --ink:#1f2a28;
+  --ink-2:#455553;
+  --line:#d9e3e0;
+  --bg:#f7faf9;
+  --card:#ffffff;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(38,74,68,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.8;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.container{width:min(1180px,92vw);margin:0 auto}
+
+/* 顶部导航 */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,250,249,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:.85rem 0;gap:1rem}
+.logo{
+  font-size:1.15rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand-deep);
+  display:flex;align-items:center;gap:.55rem;
+  line-height:1.3;
+}
+.logo .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}
+.nav-links{display:flex;gap:1.6rem;list-style:none}
+.nav-links a{font-size:.92rem;color:var(--ink-2);padding:.35rem 0;position:relative;transition:color .25s}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:0;width:0;height:2px;
+  background:var(--accent);transition:width .25s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--brand-deep)}
+.nav-links a:hover::after,.nav-links a:focus-visible::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:.7rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.55rem 1.2rem;border-radius:999px;font-size:.9rem;
+  transition:transform .2s, background .25s, box-shadow .25s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(61,107,98,.28)}
+.btn-primary:hover,.btn-primary:focus-visible{background:var(--brand-deep);transform:translateY(-2px)}
+.btn-ghost{background:var(--brand-soft);color:var(--brand-deep)}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:#cfe3dc}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.menu-toggle{display:none;flex-direction:column;gap:5px;padding:.5rem}
+.menu-toggle span{display:block;width:24px;height:2px;background:var(--brand-deep);transition:.3s}
+.menu-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-toggle.open span:nth-child(2){opacity:0}
+.menu-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Hero */
+.hero{
+  position:relative;
+  padding:4.5rem 0 3.5rem;
+  background:
+    radial-gradient(120% 90% at 85% 10%,var(--accent-soft) 0%,transparent 55%),
+    radial-gradient(100% 80% at 0% 100%,var(--brand-soft) 0%,transparent 60%),
+    var(--bg);
+  overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.82rem;letter-spacing:1px;color:var(--brand);
+  background:var(--brand-soft);padding:.35rem .9rem;border-radius:999px;
+  margin-bottom:1.2rem;
+}
+.hero h1{font-size:clamp(1.75rem,4vw,3rem);line-height:1.25;font-weight:850;color:var(--brand-deep);letter-spacing:.5px}
+.hero h1 em{font-style:normal;color:var(--accent);position:relative}
+.hero p.lead{margin:1.2rem 0 1.6rem;color:var(--ink-2);font-size:1.02rem;max-width:34rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:26px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover}
+.floating-card{
+  position:absolute;right:-8px;bottom:-18px;
+  background:#fff;border-radius:16px;padding:.9rem 1.1rem;
+  box-shadow:var(--shadow);display:flex;align-items:center;gap:.75rem;
+  font-size:.85rem;color:var(--ink-2);
+  animation:floaty 5s ease-in-out infinite;
+}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.floating-card .pulse{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(201,139,95,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,139,95,.5)}70%{box-shadow:0 0 0 12px rgba(201,139,95,0)}100%{box-shadow:0 0 0 0 rgba(201,139,95,0)}}
+
+/* 数据条 */
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.8rem 0}
+.stat{text-align:center;padding:.4rem}
+.stat b{display:block;font-size:1.9rem;color:var(--brand-deep);font-weight:850}
+.stat span{font-size:.85rem;color:var(--ink-2)}
+
+/* 通用 section */
+section{padding:4rem 0}
+.section-head{max-width:44rem;margin-bottom:2.4rem}
+.section-head .tag{font-size:.8rem;letter-spacing:1.5px;color:var(--accent);font-weight:700;text-transform:uppercase}
+.section-head h2{font-size:clamp(1.4rem,2.6vw,2rem);color:var(--brand-deep);margin:.5rem 0 .9rem;font-weight:800}
+.section-head p{color:var(--ink-2);font-size:.98rem}
+
+/* 卡片网格 */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);box-shadow:0 2px 10px rgba(38,74,68,.04);
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#bfd8d1}
+.card img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.04)}
+.card-body{padding:1.3rem 1.35rem 1.5rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card h3{font-size:1.06rem;color:var(--brand-deep);font-weight:750}
+.card p{font-size:.92rem;color:var(--ink-2);flex:1}
+.card .meta{font-size:.8rem;color:#7d8f8b;letter-spacing:.3px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:.4rem}
+.like-btn{display:flex;align-items:center;gap:.4rem;font-size:.85rem;color:var(--ink-2);padding:.3rem .6rem;border-radius:999px;transition:background .25s,color .25s}
+.like-btn:hover{background:var(--accent-soft);color:var(--accent)}
+.like-btn.liked{color:var(--accent);background:var(--accent-soft);font-weight:700}
+.like-btn svg{width:16px;height:16px}
+.heart-fill{fill:currentColor;opacity:0;transition:opacity .2s}
+.like-btn.liked .heart-fill{opacity:1}
+.heart-line{fill:none;stroke:currentColor;stroke-width:2}
+
+/* 筛选 */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.8rem}
+.chip{
+  padding:.45rem 1rem;border-radius:999px;border:1px solid var(--line);
+  font-size:.85rem;color:var(--ink-2);background:#fff;transition:.25s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* 体验拆解 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.split img{border-radius:22px;box-shadow:var(--shadow);aspect-ratio:5/4;object-fit:cover}
+.feature-list{list-style:none;display:flex;flex-direction:column;gap:1.1rem;margin-top:1.4rem}
+.feature-list li{display:flex;gap:.9rem;align-items:flex-start}
+.feature-list .num{
+  flex:none;width:34px;height:34px;border-radius:10px;
+  background:var(--brand-soft);color:var(--brand-deep);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;
+}
+.feature-list h3{font-size:1rem;color:var(--brand-deep);margin-bottom:.15rem}
+.feature-list p{font-size:.9rem;color:var(--ink-2)}
+
+/* 故事 */
+.story{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.quote-card{
+  background:linear-gradient(135deg,var(--brand-deep),#3a6a61);
+  color:#eaf4f1;border-radius:24px;padding:2.6rem;position:relative;overflow:hidden;
+}
+.quote-card::before{
+  content:"“";position:absolute;top:-20px;left:18px;font-size:9rem;
+  color:rgba(255,255,255,.08);font-family:Georgia,serif;line-height:1;
+}
+.quote-card blockquote{font-size:1.12rem;line-height:1.9;position:relative;z-index:1}
+.quote-card cite{display:block;margin-top:1.2rem;font-style:normal;font-size:.88rem;color:#bcdcd4}
+
+/* 评分/点评 */
+.review{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;display:flex;flex-direction:column;gap:.7rem;
+}
+.review-head{display:flex;align-items:center;gap:.75rem}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--brand-soft);color:var(--brand-deep);display:flex;align-items:center;justify-content:center;font-weight:800}
+.review-head strong{font-size:.95rem;color:var(--brand-deep)}
+.review-head small{display:block;font-size:.78rem;color:#7d8f8b}
+.stars{color:var(--accent);font-size:.9rem;letter-spacing:2px}
+.review p{font-size:.92rem;color:var(--ink-2)}
+
+/* FAQ */
+.faq-list{max-width:52rem;margin:0 auto;display:flex;flex-direction:column;gap:.8rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:1.1rem 1.3rem;font-size:.98rem;font-weight:700;color:var(--brand-deep);text-align:left;
+  transition:background .25s;
+}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-q .ico{transition:transform .3s;font-size:1.2rem;color:var(--accent);flex:none}
+.faq-item.open .faq-q .ico{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{padding:0 1.3rem 1.2rem;font-size:.92rem;color:var(--ink-2)}
+
+/* 订阅 */
+.subscribe{
+  background:linear-gradient(120deg,var(--accent-soft),var(--brand-soft));
+  border-radius:26px;padding:3rem 2rem;text-align:center;
+}
+.subscribe h2{color:var(--brand-deep);font-size:clamp(1.3rem,2.4vw,1.8rem);margin-bottom:.7rem}
+.subscribe p{color:var(--ink-2);max-width:34rem;margin:0 auto 1.6rem;font-size:.95rem}
+.sub-form{display:flex;gap:.6rem;max-width:28rem;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.sub-form input{
+  flex:1;min-width:200px;padding:.75rem 1.1rem;border-radius:999px;border:1px solid #bfd8d1;
+  font-size:.92rem;background:#fff;color:var(--ink);
+}
+.sub-form input:focus{outline:2px solid var(--brand);outline-offset:1px}
+.sub-msg{margin-top:1rem;font-size:.88rem;color:var(--brand-deep);font-weight:600;min-height:1.2em}
+
+/* 页脚 */
+footer{background:var(--brand-deep);color:#cfe3dc;padding:3.5rem 0 2rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem}
+footer h4{color:#fff;font-size:.95rem;margin-bottom:1rem;letter-spacing:.5px}
+footer p{font-size:.86rem;line-height:1.9}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+footer ul a{font-size:.85rem;color:#b8d6ce;transition:color .2s}
+footer ul a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2.5rem;padding-top:1.4rem;font-size:.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;color:#9dc2b8}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:var(--brand-deep);color:#fff;padding:.7rem 1.4rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:.35s;z-index:99;
+  box-shadow:0 8px 24px rgba(0,0,0,.2);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 回到顶部 */
+.to-top{
+  position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 20px rgba(61,107,98,.35);opacity:0;pointer-events:none;transition:.3s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-deep);transform:translateY(-3px)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2.5rem}
+  .hero-visual{max-width:560px}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr;gap:2rem}
+}
+@media (max-width:768px){
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;
+    background:#fff;flex-direction:column;gap:0;
+    padding:.5rem 1.2rem 1rem;border-bottom:1px solid var(--line);
+    box-shadow:0 12px 20px rgba(0,0,0,.06);
+    max-height:0;overflow:hidden;opacity:0;transition:max-height .35s,opacity .3s,padding .3s;
+    padding-top:0;padding-bottom:0;
+  }
+  .nav-links.open{max-height:420px;opacity:1;padding-top:.5rem;padding-bottom:1rem}
+  .nav-links a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}
+  .menu-toggle{display:flex}
+  .topbar{position:sticky}
+  .nav-actions .btn-primary{display:none}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:1.2rem}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  section{padding:3rem 0}
+  .hero{padding:3rem 0 2.5rem}
+  .hero p.lead{font-size:.95rem}
+  .quote-card{padding:1.8rem}
+  .quote-card blockquote{font-size:1rem}
+  .footer-grid{grid-template-columns:1fr;gap:1.6rem}
+  .subscribe{padding:2.2rem 1.3rem}
+  .floating-card{right:6px;bottom:-14px;font-size:.78rem;padding:.7rem .9rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container nav-wrap">
+    <a href="#top" class="logo" aria-label="因为很舒服所以我没有反抗 首页"><span class="dot"></span>因为很舒服所以我没有反抗</a>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#idea">舒适理念</a></li>
+        <li><a href="#scenes">生活场景</a></li>
+        <li><a href="#senses">五感体验</a></li>
+        <li><a href="#voice">真实声音</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a href="#join" class="btn btn-primary">加入舒适计划</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">自然 · 松弛 · 舒适生活方式</span>
+        <h1 id="heroTitle">因为很舒服所以我没有反抗，这份柔软值得被认真对待</h1>
+        <p class="lead">我们相信，真正的舒适不需要说服。它藏在贴肤的棉麻里、恰到好处的光线里、身体自然放松的那一口气里。因为很舒服所以我没有反抗，于是我们把这句心里话，做成了一个关于居家与睡眠的品牌。</p>
+        <div class="hero-cta">
+          <a href="#scenes" class="btn btn-primary">探索舒适场景</a>
+          <a href="#voice" class="btn btn-ghost">看看大家怎么说</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=900&q=80" alt="柔和光线下的舒适卧室床铺与棉麻织物" width="900" height="675" loading="eager">
+        <div class="floating-card"><span class="pulse"></span>今天有 2,318 人正在放松</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据条 -->
+  <div class="stats" aria-label="品牌数据">
+    <div class="container stats-grid">
+      <div class="stat"><b>12 年</b><span>专注舒适材质研究</span></div>
+      <div class="stat"><b>86 万+</b><span>家庭选择舒适生活</span></div>
+      <div class="stat"><b>4.9 / 5</b><span>用户舒适度评分</span></div>
+      <div class="stat"><b>97%</b><span>愿意再次体验</span></div>
+    </div>
+  </div>
+
+  <!-- 舒适理念 -->
+  <section id="idea" aria-labelledby="ideaTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Our Idea</span>
+        <h2 id="ideaTitle">舒适不是懒散，而是一种被善待的状态</h2>
+        <p>「因为很舒服所以我没有反抗」并不是放弃选择，而是身体给出的诚实答案。当一件衣物、一张床、一个午后都恰到好处，紧绷自然会松开。我们把这种状态拆成可感知的细节，让舒适变得有迹可循。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=700&q=80" alt="天然棉麻面料特写，呈现舒适触感纹理" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <h3>材质的诚实</h3>
+            <p>我们坚持使用透气棉麻与亲肤纤维，让皮肤先于大脑做出判断。没有刻意的顺滑，只有越洗越柔的自然手感，这正是因为很舒服所以我没有反抗的起点。</p>
+            <div class="meta">材质研究 · 舒适度核心</div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80" alt="客厅柔和灯光与舒适沙发营造松弛居家氛围" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <h3>空间的呼吸</h3>
+            <p>留白、低饱和、柔光，是我们对居家空间的三个要求。空间不吵闹，人才能安静下来。让身体在房间里有退路，舒适才有落脚的地方。</p>
+            <div class="meta">空间设计 · 松弛感营造</div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=700&q=80" alt="清晨自然光下的睡眠场景，体现自然睡眠舒适体验" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <h3>节奏的宽容</h3>
+            <p>不催促、不比较。我们鼓励把作息调回身体舒服的频率，睡到自然醒也是一种认真生活。因为很舒服所以我没有反抗，是节奏被尊重后的松弛。</p>
+            <div class="meta">生活方式 · 自然睡眠</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 生活场景 可筛选 -->
+  <section id="scenes" aria-labelledby="scenesTitle" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Scenes</span>
+        <h2 id="scenesTitle">把舒适放进每一种日常场景</h2>
+        <p>舒适不是某一个瞬间的特权，而是从清晨到深夜的连续体验。选择一个场景，看看「因为很舒服所以我没有反抗」如何发生在真实生活里。</p>
+      </div>
+      <div class="filter-bar" id="filterBar" role="tablist" aria-label="场景筛选">
+        <button class="chip active" data-filter="all" role="tab" aria-selected="true">全部场景</button>
+        <button class="chip" data-filter="sleep" role="tab" aria-selected="false">睡眠</button>
+        <button class="chip" data-filter="home" role="tab" aria-selected="false">居家</button>
+        <button class="chip" data-filter="outdoor" role="tab" aria-selected="false">轻户外</button>
+        <button class="chip" data-filter="work" role="tab" aria-selected="false">专注工作</button>
+      </div>
+      <div class="grid-3" id="sceneGrid">
+        <article class="card scene-card" data-cat="sleep">
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=700&q=80" alt="柔软床品与自然睡眠环境，体现舒适躺卧体验" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <h3>睡前九十分钟</h3>
+            <p>调暗灯光、换上宽松睡衣、把手机放远。身体接收到「可以休息了」的信号，才愿意交出紧绷。因为很舒服所以我没有反抗，入睡也可以是一件顺其自然的事。</p>
+            <div class="meta">睡眠 · 夜间仪式</div>
+            <div class="card-foot">
+              <button class="like-btn" data-count="128" aria-label="点赞这篇睡前场景">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="heart-line" d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/><path class="heart-fill" d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>
+                <span class="like-num">128</span>
+              </button>
+              <span class="meta">阅读 3.2 万</span>
+            </div>
+          </div>
+        </article>
+        <article class="card scene-card" data-cat="home">
+          <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=700&q=80" alt="舒适居家客厅一角，沙发与绿植营造放松氛围" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <h3>周末不设闹钟</h3>
+            <p>阳光落在沙发扶手上，水壶刚好响过。居家舒适的关键，是让每个角落都能安心停留。因为很舒服所以我没有反抗，周末就该这样慢慢过。</p>
+            <div class="meta">居家 · 松弛午后</div>
+            <div class="card-foot">
+              <button class="like-btn" data-count="204" aria-label="点赞这篇居家场景">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="heart-line" d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/><path class="heart-fill" d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>
+                <span class="like-num">204</span>
+              </button>
+              <span class="meta">阅读 5.6 万</span>
+            </div>
+          </div>
+        </article>
+        <article class="card scene-card" data-cat="outdoor">
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=700&q=80" alt="轻户外林间步道，舒适穿搭与自然接触" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <h3>轻户外的一阵风</h3>
+            <p>不必远行，公园的草坪就够。宽松剪裁与透气面料让身体自由伸展。因为很舒服所以我没有反抗，风来了就顺着风走一走。</p>
+            <div class="meta">轻户外 · 自然接触</div>
+            <div class="card-foot">
+              <button class="like-btn" data-count="96" aria-label="点赞这篇轻户外场景">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="heart-line" d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/><path class="heart-fill" d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>
+                <span class="like-num">96</span>
+              </button>
+              <span class="meta">阅读 2.1 万</span>
+            </div>
+          </div>
+        </article>
+        <article class="card scene-card" data-cat="work">
+          <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=700&q=80" alt="舒适安静的专注工作角落，桌面整洁光线柔和" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <h3>专注但不紧绷</h3>
+            <p>好椅子、正好的光、一杯温水。舒适的工作状态不是躺平，而是身体不干扰思考。因为很舒服所以我没有反抗，效率反而悄悄回来了。</p>
+            <div class="meta">工作 · 专注节奏</div>
+            <div class="card-foot">
+              <button class="like-btn" data-count="157" aria-label="点赞这篇专注工作场景">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="heart-line" d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/><path class="heart-fill" d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>
+                <span class="like-num">157</span>
+              </button>
+              <span class="meta">阅读 4.0 万</span>
+            </div>
+          </div>
+        </article>
+        <article class="card scene-card" data-cat="sleep">
+          <img src="https://images.unsplash.com/photo-1520206183501-b80df61043c2?auto=format&fit=crop&w=700&q=80" alt="午后小憩的舒适躺椅与薄毯，自然睡眠补充" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <h3>二十分钟的午后小憩</h3>
+            <p>不追求睡沉，只要闭眼放松。一条薄毯、一段白噪音，身体就会自己找回节奏。因为很舒服所以我没有反抗，短暂停顿也很有力量。</p>
+            <div class="meta">睡眠 · 午后修复</div>
+            <div class="card-foot">
+              <button class="like-btn" data-count="183" aria-label="点赞这篇午睡场景">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="heart-line" d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/><path class="heart-fill" d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>
+                <span class="like-num">183</span>
+              </button>
+              <span class="meta">阅读 4.8 万</span>
+            </div>
+          </div>
+        </article>
+        <article class="card scene-card" data-cat="home">
+          <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80" alt="舒适卧室棉麻床品细节，居家放松质感" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <h3>换季时的收纳仪式</h3>
+            <p>把厚被子晒一晒，把轻薄衣物叠好。舒适生活也包含整理的秩序感。因为很舒服所以我没有反抗，换季不再手忙脚乱。</p>
+            <div class="meta">居家 · 季节整理</div>
+            <div class="card-foot">
+              <button class="like-btn" data-count="74" aria-label="点赞这篇换季收纳场景">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="heart-line" d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/><path class="heart-fill" d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>
+                <span class="like-num">74</span>
+              </button>
+              <span class="meta">阅读 1.7 万</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 五感体验 -->
+  <section id="senses" aria-labelledby="sensesTitle">
+    <div class="container split">
+      <div>
+        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=800&q=80" alt="柔和自然光与舒适织物，五感放松的居家细节" width="800" height="640" loading="lazy">
+      </div>
+      <div>
+        <div class="section-head" style="margin-bottom:1rem">
+          <span class="tag">Senses</span>
+          <h2 id="sensesTitle">舒适可以被拆成五种感受</h2>
+          <p>我们拆解了上千份体验反馈，发现「因为很舒服所以我没有反抗」往往同时被多个感官触发。下面这五个维度，是品牌持续打磨的方向。</p>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <span class="num">01</span>
+            <div><h3>触感：贴肤不刺激</h3><p>选用长绒棉与亚麻混纺，减少摩擦感，让皮肤在接触瞬间放松下来。</p></div>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <div><h3>视觉：低饱和留白</h3><p>从雾绿到浅陶，配色温和不刺激，让眼睛先安静，情绪才会跟着舒缓。</p></div>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <div><h3>气味：干净的自然味</h3><p>不使用浓重香精，保留织物晒过太阳后的清淡气息，呼吸更自在。</p></div>
+          </li>
+          <li>
+            <span class="num">04</span>
+            <div><h3>听觉：降低锐利噪音</h3><p>厚一点的地毯、软一点的帘布，让居家环境里少一些突兀的声响。</p></div>
+          </li>
+          <li>
+            <span class="num">05</span>
+            <div><h3>体感：自由伸展空间</h3><p>宽松剪裁与弹性结构，坐、靠、躺都不受限，因为很舒服所以我没有反抗，身体自然愿意停留。</p></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 品牌故事 -->
+  <section class="story" id="story" aria-labelledby="storyTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Story</span>
+        <h2 id="storyTitle">从一句随口的心里话，到一个认真做舒适的品牌</h2>
+        <p>很多年前的一个雨夜，创始人窝在沙发上，被一条洗旧的毯子裹住，脱口而出：因为很舒服所以我没有反抗。那一刻她意识到，舒适不是被动，而是一种罕见的、被善待的体验。后来这句话成了品牌的起点，也成了我们衡量每一件产品的标准。</p>
+      </div>
+      <div class="grid-2">
+        <div class="quote-card">
+          <blockquote>我们从不去说服谁「应该」放松。舒适自己会说话，身体比语言更诚实。因为很舒服所以我没有反抗，这句话是我们听见用户说得最多的一次告白，也是我们最珍惜的评价。</blockquote>
+          <cite>—— 品牌主理人 · 林知遥</cite>
+        </div>
+        <div class="quote-card" style="background:linear-gradient(135deg,#8a5a3c,#b4774f)">
+          <blockquote>十二年里，我们做了三百多次面料测试，淘汰过一半以上的样品。不是挑剔，而是相信：真正的舒适经得起反复靠近。因为很舒服所以我没有反抗，是用户给我们的耐心最好的回礼。</blockquote>
+          <cite>—— 材质研发团队</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 真实声音 -->
+  <section id="voice" aria-labelledby="voiceTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Voices</span>
+        <h2 id="voiceTitle">他们这样说：因为很舒服所以我没有反抗</h2>
+        <p>舒适体验没有统一答案，但身体给出的反馈往往相似。下面这些来自真实使用场景的分享，记录了不同生活节奏里的松弛时刻。</p>
+      </div>
+      <div class="grid-3">
+        <article class="review">
+          <div class="review-head">
+            <div class="avatar" aria-hidden="true">陈</div>
+            <div><strong>陈女士</strong><small>居家办公 · 使用 8 个月</small></div>
+          </div>
+          <div class="stars" aria-label="五星好评">★★★★★</div>
+          <p>以前总觉得在家工作要把自己逼得很紧，后来换上这套棉麻家居服，坐着不再扭来扭去。孩子趴在我腿上也没被硌醒，那种放松真的很具体。因为很舒服所以我没有反抗，现在每天下班都舍不得脱。</p>
+        </article>
+        <article class="review">
+          <div class="review-head">
+            <div class="avatar" aria-hidden="true">周</div>
+            <div><strong>周先生</strong><small>夜班族 · 使用 1 年</small></div>
+          </div>
+          <div class="stars" aria-label="五星好评">★★★★★</div>
+          <p>做夜班的人最怕白天睡不好。遮光和床品都调整过之后，白天补觉终于沉下去了。因为很舒服所以我没有反抗，连闹钟都变得温柔一点。材质透气是真的，闷汗的情况少了很多。</p>
+        </article>
+        <article class="review">
+          <div class="review-head">
+            <div class="avatar" aria-hidden="true">苏</div>
+            <div><strong>苏同学</strong><small>研究生 · 使用 4 个月</small></div>
+          </div>
+          <div class="stars" aria-label="四星半好评">★★★★☆</div>
+          <p>宿舍空间小，我挑了轻薄的款。写论文到很晚的时候披着，肩膀会松一点。因为很舒服所以我没有反抗，这句广告语我现在信了。唯一想说的是希望出更多浅色系，搭配起来更好看。</p>
+        </article>
+        <article class="review">
+          <div class="review-head">
+            <div class="avatar" aria-hidden="true">何</div>
+            <div><strong>何阿姨</strong><small>退休教师 · 使用 2 年</small></div>
+          </div>
+          <div class="stars" aria-label="五星好评">★★★★★</div>
+          <p>年纪大了对材质比较敏感，太滑的睡不着，太硬的又不舒服。这套用了两年越洗越软，反而更贴合。因为很舒服所以我没有反抗，老姐妹来家里都问我在哪买的。</p>
+        </article>
+        <article class="review">
+          <div class="review-head">
+            <div class="avatar" aria-hidden="true">罗</div>
+            <div><strong>罗小姐</strong><small>自由摄影师 · 使用 6 个月</small></div>
+          </div>
+          <div class="stars" aria-label="五星好评">★★★★★</div>
+          <p>经常在外拍外景，回家第一件事就是换上宽松的衣服。那种从身体到心情的切换，很需要一个舒服的载体。因为很舒服所以我没有反抗，现在连出差都带上一件。</p>
+        </article>
+        <article class="review">
+          <div class="review-head">
+            <div class="avatar" aria-hidden="true">吴</div>
+            <div><strong>吴先生</strong><small>产品经理 · 使用 3 个月</small></div>
+          </div>
+          <div class="stars" aria-label="四星半好评">★★★★☆</div>
+          <p>本来只想买来试试，结果现在每天下班最期待的就是换上它。剪裁没有多余装饰，反而更适合我这种怕麻烦的人。因为很舒服所以我没有反抗，这句话确实说得实在。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto">
+        <span class="tag">FAQ</span>
+        <h2 id="faqTitle">关于舒适体验，你可能想问</h2>
+        <p>我们整理了用户最常提到的问题，帮助你更清楚了解「因为很舒服所以我没有反抗」背后的产品与理念。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么品牌会叫「因为很舒服所以我没有反抗」？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>这句话来自创始人真实的居家体验，表达的是一种被妥善照顾后的自然放松。我们认为舒适不该靠说服，而是身体接触后自然给出的回应。品牌用这句话提醒自己：所有产品都要经得起身体的检验。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">材质适合敏感肌人群吗？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>我们主要采用长绒棉、亚麻与亲肤再生纤维，减少染色与化学整理工序。多数敏感肌用户反馈贴肤感温和，但每个人的敏感源不同，建议首次使用前先小面积接触测试，并按洗涤说明护理。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">换季时如何保养织物更耐用？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>建议使用中性洗涤剂、低温水洗，避免长时间暴晒。收纳前确保完全干燥，可放入透气的棉袋中。因为很舒服所以我没有反抗，前提是织物被正确对待，寿命会更长。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">不同季节应该怎么选厚度？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>春夏推荐轻薄透气款，注重吸湿排汗；秋冬可选择加厚或双层结构，保留保暖同时不压身。我们的产品页会标注克重与适用温度区间，方便按需选择。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">品牌提供哪些售后服务？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>支持七天无理由退换，非人为质量问题三十天内可申请处理。洗涤前请保留吊牌与包装，便于售后核对。我们也在持续优化线上咨询响应速度，希望让舒适体验从售前一直延续到售后。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 订阅 / 加入 -->
+  <section id="join" aria-labelledby="joinTitle">
+    <div class="container">
+      <div class="subscribe">
+        <h2 id="joinTitle">加入舒适计划，把松弛带回家</h2>
+        <p>每月一封舒适生活简报：季节材质指南、居家放松小练习、真实体验分享。不打扰，只在合适的时候出现。因为很舒服所以我没有反抗，订阅也可以很轻松。</p>
+        <form class="sub-form" id="subForm" novalidate>
+          <label for="emailInput" style="position:absolute;left:-9999px">邮箱地址</label>
+          <input type="email" id="emailInput" placeholder="请输入你的邮箱" autocomplete="email" required>
+          <button type="submit" class="btn btn-primary">立即订阅</button>
+        </form>
+        <p class="sub-msg" id="subMsg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>因为很舒服所以我没有反抗</h4>
+        <p>一个专注舒适生活方式的品牌。我们从材质、空间与节奏出发，让身体先放松，让日常更自在。因为很舒服所以我没有反抗，是我们对舒适最朴素的理解。</p>
+      </div>
+      <div>
+        <h4>探索</h4>
+        <ul>
+          <li><a href="#idea">舒适理念</a></li>
+          <li><a href="#scenes">生活场景</a></li>
+          <li><a href="#senses">五感体验</a></li>
+          <li><a href="#voice">真实声音</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>支持</h4>
+        <ul>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#join">订阅简报</a></li>
+          <li><a href="#story">品牌故事</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>与我们</h4>
+        <ul>
+          <li><a href="#join">合作咨询</a></li>
+          <li><a href="#voice">体验分享</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 因为很舒服所以我没有反抗 · 保留所有权利</span>
+      <span>舒适是一种被善待的状态</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "因为很舒服所以我没有反抗",
+      "description": "专注舒适生活方式的品牌，关注自然睡眠、居家放松与身心舒展体验。",
+      "slogan": "因为很舒服所以我没有反抗",
+      "foundingDate": "2014"
+    },
+    {
+      "@type": "WebSite",
+      "name": "因为很舒服所以我没有反抗",
+      "description": "舒适生活方式品牌官网，分享自然睡眠、居家放松与五感舒适体验。",
+      "inLanguage": "zh-CN"
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* 移动端导航折叠 */
+  var toggle = document.getElementById('menuToggle');
+  var navLinks = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    toggle.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      navLinks.classList.remove('open');
+      toggle.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 场景筛选 */
+  var chips = document.querySelectorAll('#filterBar .chip');
+  var cards = document.querySelectorAll('#sceneGrid .scene-card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); c.setAttribute('aria-selected','false'); });
+      chip.classList.add('active');
+      chip.setAttribute('aria-selected','true');
+      var f = chip.getAttribute('data-filter');
+      cards.forEach(function(card){
+        var match = (f === 'all' || card.getAttribute('data-cat') === f);
+        card.style.display = match ? '' : 'none';
+      });
+      showToast('已筛选：' + chip.textContent.trim());
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    var base = parseInt(btn.getAttribute('data-count'),10) || 0;
+    var numEl = btn.querySelector('.like-num');
+    numEl.textContent = base;
+    btn.addEventListener('click', function(){
+      var liked = btn.classList.toggle('liked');
+      var v = parseInt(numEl.textContent,10) || base;
+      numEl.textContent = liked ? v + 1 : v - 1;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      if(liked) showToast('已点赞，谢谢你的喜欢');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(other){
+        if(other !== item){
+          other.classList.remove('open');
+          other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+          other.querySelector('.faq-a').style.maxHeight = null;
+        }
+      });
+      if(isOpen){
+        item.classList.remove('open');
+        q.setAttribute('aria-expanded','false');
+        a.style.maxHeight = null;
+      } else {
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* 订阅表单 */
+  var form = document.getElementById('subForm');
+  var email = document.getElementById('emailInput');
+  var subMsg = document.getElementById('subMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = email.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if(!v){
+      subMsg.textContent = '请先填写邮箱地址。';
+      subMsg.style.color = '#9a4a2f';
+      return;
+    }
+    if(!ok){
+      subMsg.textContent = '邮箱格式好像不太对，请检查后再试。';
+      subMsg.style.color = '#9a4a2f';
+      return;
+    }
+    subMsg.textContent = '订阅成功，欢迎加入舒适计划。';
+    subMsg.style.color = '#264a44';
+    email.value = '';
+    showToast('订阅成功，简报已为你准备');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 360);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+</html>
